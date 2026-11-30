@@ -73,7 +73,7 @@ completions_at(File, Position, Completions) :-
           ( predicate_arguments(File, Name/Arity, Args) -> true ; args_str(Arity, Args) ),
           format(string(Func), "~w(~w)$0", [Name, Args]),
           format(string(Label), "~w/~w", [Name, Arity]),
-          Result = _{label: Label,
+          Result = #{label: Label,
                      insertText: Func,
                      insertTextFormat: 2} ),
         CompletionsTail
