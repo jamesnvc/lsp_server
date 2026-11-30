@@ -83,9 +83,9 @@ definition_location_in(Doc, Callable, Location) :-
     succ(StartLine0, StartLine1),
     file_offset_line_position(LineCharRange, FTo, EndLine1, EndChar),
     succ(EndLine0, EndLine1),
-    Location = @{uri: DocUri,
-                 range: @{start: @{line: StartLine0, character: StartChar},
-                          end: @{line: EndLine0, character: EndChar}}}.
+    Location = #{uri: DocUri,
+                 range: #{start: #{line: StartLine0, character: StartChar},
+                          end: #{line: EndLine0, character: EndChar}}}.
 
 clause_exports(Clause, Locations) :-
     name_callable(Clause, Callable),
